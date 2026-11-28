@@ -1,0 +1,25 @@
+name: macOS Build Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-environment:
+    runs-on: macos-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check macOS
+        run: sw_vers
+
+      - name: Check Xcode
+        run: xcodebuild -version
+
+      - name: Check iPhone SDK
+        run: xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Check Python
+        run: python3 --version
